@@ -1,0 +1,17 @@
+setor,faixa_horaria,valor_vendido,transacoes_recusadas,relatos_problema,relatos_estoque,media_estrelas,venda_faixa_anterior,variacao
+Bar Central,16h - 18h,5665.44,10,0,0,,,
+Bar Central,18h - 20h,9354.76,9,4,0,2.5,5665.44,65.1
+Bar Central,20h - 22h,17282.04,37,3,1,1.6666666666666667,9354.76,84.7
+Bar Central,22h - 00h,11424.12,15,5,3,2.0,17282.04,-33.9
+Bar Lagoa,16h - 18h,3823.9,15,0,0,,,
+Bar Lagoa,18h - 20h,7702.49,2,2,0,2.5,3823.9,101.4
+Bar Lagoa,20h - 22h,14775.85,30,4,1,1.5,7702.49,91.8
+Bar Lagoa,22h - 00h,12746.16,18,1,0,1.0,14775.85,-13.7
+Bar Palco Principal,16h - 18h,5629.4,6,0,0,,,
+Bar Palco Principal,18h - 20h,10026.710000000001,9,1,0,3.0,5629.4,78.1
+Bar Palco Principal,20h - 22h,16727.56,51,5,1,1.6,10026.710000000001,66.8
+Bar Palco Principal,22h - 00h,13379.39,43,3,1,1.3333333333333333,16727.56,-20.0
+Praça de Alimentação,16h - 18h,14349.04,15,0,0,,,
+Praça de Alimentação,18h - 20h,33803.26,9,0,0,,14349.04,135.6
+Praça de Alimentação,20h - 22h,27538.66,58,10,4,1.6,33803.26,-18.5
+Praça de Alimentação,22h - 00h,21764.69,12,1,1,2.0,27538.66,-21.0
