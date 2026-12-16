@@ -27,6 +27,7 @@ tiveram prejuízo de ~25%. Cruzamos os relatos do público com as vendas por hor
 ```
 dados/vendas_original.csv   base de vendas como veio da produtora (134 linhas)
 dados/relatos.csv           49 relatos do site (contrato de entrada)
+dados/relatos_teste.csv     15 relatos inventados, usados para testar o passo a passo
 dados/vendas_tratada.csv    vendas depois da limpeza (128 linhas)
 dados/cruzamento.csv        vendas x relatos por setor e faixa (16 linhas)
 dados/resumo.csv            os 5 campos da aba Resumo
@@ -51,6 +52,9 @@ cd analise && jupyter nbconvert --to notebook --execute --inplace analise.ipynb
    Conferência: 128 linhas, 4 setores, 4 faixas, soma **R$ 225.993,47**, 339 transações recusadas.
 2. **Preparação dos relatos:** criamos `faixa_horaria` a partir de `data_hora` (`pd.cut` nas horas 16/18/20/22/24) e
    separamos os **39 relatos de problema** (Fila, Estoque, Pagamento) dos 4 pontos de venda.
+   **Teste:** antes dos relatos reais, montamos o passo a passo com 15 relatos inventados
+   ([`dados/relatos_teste.csv`](dados/relatos_teste.csv)); o mesmo código, aplicado depois aos relatos reais,
+   chega ao mesmo Resumo da análise.
 3. **Cruzamento:** resumimos vendas e relatos por `setor` + `faixa_horaria` (`groupby`) e juntamos com
    `merge(how='left')` → 16 linhas (Bar Central, 16h - 18h = R$ 5.665,44, como na conferência).
 4. **Mapas de calor:** `pivot_table` (setor × faixa) + `sns.heatmap`, um de vendas e um de relatos.
@@ -100,9 +104,13 @@ na Praça de Alimentação, agravado pela queda do sistema de pagamento.
 
 ## Resumo (aba Resumo)
 
-| ponto_critico | principal_motivo | qtd_relatos_ponto_critico | variacao_vendas |
-|---|---|---|---|
-| Praça de Alimentação, 20h - 22h | Estoque | 10 | -18,5% |
+| campo | valor |
+|---|---|
+| ponto_critico | Praça de Alimentação, 20h - 22h |
+| principal_motivo | Estoque |
+| qtd_relatos_ponto_critico | 10 |
+| variacao_vendas | -18,5% |
+| recomendacoes | as 3 recomendações abaixo (1, 2 e 3), no mesmo texto da célula E2 |
 
 ## Recomendações para a diretoria
 

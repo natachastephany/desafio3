@@ -1,0 +1,16 @@
+id_relato,autor,data_hora,estrelas,local,tag,comentario
+001,Teste A.,14/11/2026 às 20:10,2,Bar Central,Fila,[TESTE] Fila de 30 minutos no bar central logo depois do show de abertura.
+002,Teste B.,14/11/2026 às 20:45,2,Bar Central,Fila,[TESTE] Só dois caixas abertos e a fila não andava.
+003,Teste C.,15/11/2026 às 21:20,1,Bar Central,Fila,[TESTE] Desisti de comprar cerveja por causa da fila.
+004,Teste D.,15/11/2026 às 21:50,2,Bar Central,Pagamento,[TESTE] A maquininha recusou o cartão duas vezes.
+005,Teste E.,14/11/2026 às 22:15,1,Bar Lagoa,Pagamento,[TESTE] O Pix não confirmava e fui embora sem a bebida.
+006,Teste F.,15/11/2026 às 22:40,1,Bar Lagoa,Pagamento,[TESTE] Sistema fora do ar perto das 23h.
+007,Teste G.,15/11/2026 às 23:05,2,Bar Lagoa,Estoque,[TESTE] Acabou a água mineral no bar da lagoa.
+008,Teste H.,14/11/2026 às 18:40,3,Praça de Alimentação,Fila,[TESTE] Fila grande para comprar ficha na hora do jantar.
+009,Teste I.,15/11/2026 às 19:15,2,Praça de Alimentação,Fila,[TESTE] Duas filas: uma para a ficha e outra para retirar.
+010,Teste J.,14/11/2026 às 21:00,2,Bar Palco Principal,Estoque,[TESTE] Caipirinha esgotada durante o show principal.
+011,Teste K.,15/11/2026 às 20:30,1,Bar Palco Principal,Pagamento,[TESTE] Cobrança duplicada no cartão.
+012,Teste L.,14/11/2026 às 18:20,5,Palco Reggae,Elogio,[TESTE] Som excelente no palco de reggae.
+013,Teste M.,15/11/2026 às 17:00,5,Praça de Alimentação,Elogio,[TESTE] Comida ótima e sem fila no começo da tarde.
+014,Teste N.,14/11/2026 às 16:30,3,Entrada,Outro,[TESTE] Faltou sinalização na entrada.
+015,Teste O.,15/11/2026 às 19:40,4,Bar Lagoa,Elogio,[TESTE] Atendimento rápido no bar da lagoa antes do pico.

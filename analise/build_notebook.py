@@ -22,7 +22,7 @@ Objetivo: cruzar os **relatos do público** com as **vendas por horário** para 
 Etapas (Passo 3 do desafio):
 
 1. Tratar as vendas
-2. Preparar os relatos
+2. Preparar os relatos (2.1: teste com relatos inventados)
 3. Cruzar as duas bases
 4. Mapas de calor
 5. Variação das vendas
@@ -161,6 +161,74 @@ problemas = problemas.rename(columns={'local': 'setor'})
 print('relatos de problema nos pontos de venda:', len(problemas), '(conferência: 39)')
 assert len(problemas) == 39
 problemas['faixa_horaria'].value_counts().reindex(FAIXAS, fill_value=0)
+""")
+
+md("""
+### 2.1 Teste com relatos inventados
+
+Enquanto a Automação coletava os relatos, montamos o passo a passo com **15 relatos inventados**
+(`dados/relatos_teste.csv`, todos marcados com `[TESTE]`), no mesmo formato do contrato de entrada.
+
+O passo a passo virou três funções — preparar os relatos, cruzar com as vendas e seguir o roteiro
+"Do mapa ao ponto crítico" — para depois aplicar **exatamente o mesmo código** aos relatos reais
+(a conferência está no fim da etapa 6).
+
+Os relatos de teste foram pensados para exercitar o roteiro: o quadro com mais relatos (Bar Central, 20h - 22h)
+teve vendas em alta, então o roteiro precisa pular para o próximo quadro.
+""")
+
+code("""
+def preparar_relatos(relatos_brutos):
+    \"\"\"data_hora -> faixa_horaria; só Fila/Estoque/Pagamento dos 4 pontos de venda; local -> setor.\"\"\"
+    r = relatos_brutos.copy()
+    r['data_hora'] = pd.to_datetime(r['data_hora'], format='%d/%m/%Y às %H:%M')
+    r['faixa_horaria'] = pd.cut(r['data_hora'].dt.hour, bins=[16, 18, 20, 22, 24], right=False,
+                                labels=FAIXAS).astype(str)
+    r = r[r['tag'].isin(PROBLEMAS) & r['local'].isin(SETORES)]
+    return r.rename(columns={'local': 'setor'})
+
+
+def cruzar(vendas, problemas):
+    \"\"\"Resume vendas e relatos por setor + faixa, junta e calcula a variação vs. faixa anterior.\"\"\"
+    chaves = ['setor', 'faixa_horaria']
+    v = vendas.groupby(chaves, as_index=False).agg(valor_vendido=('valor_vendido', 'sum'))
+    p = problemas.groupby(chaves, as_index=False).agg(relatos_problema=('id_relato', 'count'))
+    c = v.merge(p, on=chaves, how='left').fillna({'relatos_problema': 0})
+    c['relatos_problema'] = c['relatos_problema'].astype(int)
+    c['faixa_horaria'] = pd.Categorical(c['faixa_horaria'], FAIXAS, ordered=True)
+    c = c.sort_values(chaves).reset_index(drop=True)
+    c['venda_faixa_anterior'] = c.groupby('setor')['valor_vendido'].shift(1)
+    c['variacao'] = (c['valor_vendido'] / c['venda_faixa_anterior'] - 1) * 100
+    return c
+
+
+def achar_ponto_critico(cruzado, problemas):
+    \"\"\"Roteiro: do quadro com mais relatos para o próximo, até achar um com vendas em queda.\"\"\"
+    ranking = cruzado[cruzado['relatos_problema'] > 0].sort_values(
+        ['relatos_problema', 'variacao'], ascending=[False, True])
+    for _, q in ranking.iterrows():
+        if pd.notna(q['variacao']) and q['variacao'] < 0:
+            rel = problemas[(problemas['setor'] == q['setor']) &
+                            (problemas['faixa_horaria'] == q['faixa_horaria'])]
+            return {'ponto_critico': f"{q['setor']}, {q['faixa_horaria']}",
+                    'principal_motivo': rel['tag'].value_counts().idxmax(),
+                    'qtd_relatos_ponto_critico': len(rel),
+                    'variacao_vendas': f"{q['variacao']:.1f}%".replace('.', ',')}
+    return None
+""")
+
+code("""
+relatos_teste = pd.read_csv(DADOS / 'relatos_teste.csv', dtype={'id_relato': str})
+problemas_teste = preparar_relatos(relatos_teste)
+cruzado_teste = cruzar(vendas, problemas_teste)
+print('relatos de teste:', len(relatos_teste), '| de problema nos pontos de venda:', len(problemas_teste))
+cruzado_teste.query('relatos_problema > 0').sort_values('relatos_problema', ascending=False).round(1)
+""")
+
+code("""
+resultado_teste = achar_ponto_critico(cruzado_teste, problemas_teste)
+assert resultado_teste['ponto_critico'] == 'Bar Lagoa, 22h - 00h'  # Bar Central 20h-22h foi pulado (vendas +84,7%)
+pd.Series(resultado_teste, name='Resumo com relatos de TESTE (não é a resposta)')
 """)
 
 # ---------------------------------------------------------------- 3
@@ -434,6 +502,19 @@ resumo = pd.DataFrame([{
 }])
 resumo.to_csv(DADOS / 'resumo.csv', index=False)
 resumo.T
+""")
+
+md("""
+**Conferência:** as funções montadas no teste (etapa 2.1), aplicadas agora aos relatos reais,
+chegam ao mesmo Resumo da análise passo a passo.
+""")
+
+code("""
+resultado_real = achar_ponto_critico(cruzar(vendas, preparar_relatos(pd.read_csv(DADOS / 'relatos.csv'))),
+                                     preparar_relatos(pd.read_csv(DADOS / 'relatos.csv')))
+esperado = resumo.drop(columns='recomendacoes').iloc[0].to_dict()
+assert resultado_real == esperado, (resultado_real, esperado)
+pd.DataFrame({'funções do teste': resultado_real, 'passo a passo': esperado})
 """)
 
 md("""
